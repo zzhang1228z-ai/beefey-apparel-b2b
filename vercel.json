@@ -87,6 +87,16 @@
       "permanent": true
     },
     {
+      "source": "/maternity-nursing-pajamas",
+      "destination": "/collections/maternity-nursing-pajamas",
+      "permanent": true
+    },
+    {
+      "source": "/robes-wraps",
+      "destination": "/collections/robes-wraps",
+      "permanent": true
+    },
+    {
       "source": "/women-pajama-sets",
       "destination": "/collections/women-pajama-sets",
       "permanent": true
