@@ -27,7 +27,7 @@
       <header class="category-chrome-header">
         <div class="category-chrome-main">
           <div class="category-chrome-inner">
-            <a class="category-chrome-brand" href="../index.html" aria-label="Beefey home"><img src="../assets/images/brand/logo.png" alt="Beefey"></a>
+            <a class="category-chrome-brand" href="../index.html" aria-label="Beefey home"><img src="../assets/images/brand/logo.webp" alt="Beefey"></a>
             <button class="category-chrome-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
             <nav class="category-chrome-nav" aria-label="Main navigation">
               <a class="category-chrome-link" href="../index.html">Home</a>
