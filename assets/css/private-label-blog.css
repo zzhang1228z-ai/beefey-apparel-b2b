@@ -121,7 +121,7 @@ img {
   color: #fff;
   background:
     linear-gradient(90deg, rgba(35, 18, 19, 0.82), rgba(35, 18, 19, 0.44) 54%, rgba(35, 18, 19, 0.16)),
-    url("../images/page/hero-showroom.png") center / cover no-repeat;
+    url("../images/page/hero-showroom.webp") center / cover no-repeat;
 }
 
 .hero-inner {

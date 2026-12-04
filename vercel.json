@@ -2,6 +2,86 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/collections/nightgowns",
+      "destination": "/collections/nightgowns-sleep-dresses",
+      "permanent": true
+    },
+    {
+      "source": "/collections/nightgowns.html",
+      "destination": "/collections/nightgowns-sleep-dresses",
+      "permanent": true
+    },
+    {
+      "source": "/collections/maternity-sleepwear",
+      "destination": "/collections/maternity-nursing-pajamas",
+      "permanent": true
+    },
+    {
+      "source": "/collections/maternity-sleepwear.html",
+      "destination": "/collections/maternity-nursing-pajamas",
+      "permanent": true
+    },
+    {
+      "source": "/collections/private-label-pajama-sets",
+      "destination": "/private-label-sleepwear",
+      "permanent": true
+    },
+    {
+      "source": "/collections/private-label-pajama-sets.html",
+      "destination": "/private-label-sleepwear",
+      "permanent": true
+    },
+    {
+      "source": "/collections/modal-bamboo-loungewear",
+      "destination": "/collections/modal-bamboo-pajamas",
+      "permanent": true
+    },
+    {
+      "source": "/collections/modal-bamboo-loungewear.html",
+      "destination": "/collections/modal-bamboo-pajamas",
+      "permanent": true
+    },
+    {
+      "source": "/collections/product-details",
+      "destination": "/collections/women-pajama-sets",
+      "permanent": true
+    },
+    {
+      "source": "/collections/product-details.html",
+      "destination": "/collections/women-pajama-sets",
+      "permanent": true
+    },
+    {
+      "source": "/collections/satin-product-details",
+      "destination": "/collections/satin-pajama-sets",
+      "permanent": true
+    },
+    {
+      "source": "/collections/satin-product-details.html",
+      "destination": "/collections/satin-pajama-sets",
+      "permanent": true
+    },
+    {
+      "source": "/collections/nightgown-product-details",
+      "destination": "/collections/nightgowns-sleep-dresses",
+      "permanent": true
+    },
+    {
+      "source": "/collections/nightgown-product-details.html",
+      "destination": "/collections/nightgowns-sleep-dresses",
+      "permanent": true
+    },
+    {
+      "source": "/collections/women-pajama-set-details",
+      "destination": "/collections/women-pajama-sets",
+      "permanent": true
+    },
+    {
+      "source": "/collections/women-pajama-set-details.html",
+      "destination": "/collections/women-pajama-sets",
+      "permanent": true
+    },
+    {
       "source": "/collections/satin-pajamas",
       "destination": "/collections/satin-pajama-sets",
       "permanent": true

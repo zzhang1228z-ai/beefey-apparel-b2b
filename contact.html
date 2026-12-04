@@ -19,12 +19,12 @@
     <meta property="og:description" content="Get a factory-direct quote for your custom sleepwear collection. Request free fabric swatches, download our 2026 catalog, or start an OEM/ODM project with Beefey Apparel.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.beefeyapparel.com/contact">
-    <meta property="og:image" content="https://www.beefeyapparel.com/assets/images/brand/logo.png">
+    <meta property="og:image" content="https://www.beefeyapparel.com/assets/images/custom/hero-models.webp">>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./assets/css/style.css?v=20261028b2">
-    <link rel="icon" href="./assets/images/brand/logo.png">
+    <link rel="icon" href="./assets/images/brand/logo.webp">
     <style>
         .contact-page { padding: 80px 0; background: #fffaf7; }
         .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
@@ -57,11 +57,15 @@
             .inquiry-form-card { padding: 30px; }
         }
     </style>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact Beefey Apparel | Sleepwear Factory Sourcing & Inquiry">
+  <meta name="twitter:description" content="Get a factory-direct quote for your custom sleepwear collection. Request free fabric swatches, download our 2026 catalog, or start an OEM/ODM project with Beefey Apparel.">
+  <meta name="twitter:image" content="https://www.beefeyapparel.com/assets/images/custom/hero-models.webp">
 </head>
 <body>
     <header class="site-header">
         <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 20px 0;">
-            <a href="./" class="brand"><img src="./assets/images/brand/logo.png" alt="Beefey logo" style="width: 120px;"></a>
+            <a href="./" class="brand"><img src="./assets/images/brand/logo.webp" alt="Beefey logo" style="width: 120px;"></a>
             <nav class="nav-links">
                 <a href="./" class="nav-link">Home</a>
                 <a href="./#collections" class="nav-link">Collections</a>
@@ -181,5 +185,6 @@
 <script>
 (function(){var q=new URLSearchParams(location.search);var product=(q.get("product")||"").slice(0,160);var source=(q.get("source")||"").slice(0,200);var group=document.querySelector("[data-product-group]");var field=document.getElementById("product_name");var src=document.getElementById("source_page");if(product&&field&&group){field.value=product;group.hidden=false;var subj=document.querySelector("input[name=_subject]");if(subj)subj.value="New B2B Inquiry: "+product;}if(src)src.value=source||document.referrer||"";var intent=(q.get("intent")||"").toLowerCase();var map={quote:"quote request",catalog:"catalog request",swatch:"swatch request"};if(map[intent]){var f=document.querySelector("form");var h=document.createElement("input");h.type="hidden";h.name="inquiry_type";h.value=map[intent];f.appendChild(h);var subj2=document.querySelector("input[name=_subject]");if(subj2&&!product)subj2.value="New B2B Inquiry ("+map[intent]+") from beefeyapparel.com";var msg=document.getElementById("message");if(intent==="catalog"&&msg&&!msg.value)msg.value="Please email me the 2026 B2B catalog.";}})();
 </script>
+  <script src="assets/js/tracking.js" defer></script>
 </body>
 </html>
