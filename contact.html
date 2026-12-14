@@ -19,7 +19,7 @@
     <meta property="og:description" content="Get a factory-direct quote for your custom sleepwear collection. Request free fabric swatches, download our 2026 catalog, or start an OEM/ODM project with Beefey Apparel.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.beefeyapparel.com/contact">
-    <meta property="og:image" content="https://www.beefeyapparel.com/assets/images/custom/hero-models.webp">>
+    <meta property="og:image" content="https://www.beefeyapparel.com/assets/images/custom/hero-models.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -51,10 +51,18 @@
         .btn-submit { width: 100%; background: #2d2421; color: #fff; border: none; padding: 18px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: 0.3s; }
         .product-group .form-control { background: #fffaf7; border-color: #d9b9bd; }
         .btn-submit:hover { background: #4a3a35; transform: translateY(-2px); }
+        .form-assurance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 24px; }
+        .form-assurance span { padding: 10px 12px; border-radius: 10px; background: #fffaf7; border: 1px solid #eadfda; color: #5c504b; font-size: 13px; font-weight: 700; text-align: center; }
+        .privacy-note { margin: 12px 0 0; color: #716763; font-size: 12px; line-height: 1.5; text-align: center; }
 
         @media (max-width: 980px) {
             .contact-grid { grid-template-columns: 1fr; gap: 40px; }
             .inquiry-form-card { padding: 30px; }
+        }
+        @media (max-width: 640px) {
+            .contact-page { padding: 48px 0; }
+            .contact-info h1 { font-size: 36px; }
+            .form-assurance { grid-template-columns: 1fr; }
         }
     </style>
   <meta name="twitter:card" content="summary_large_image">
@@ -109,7 +117,7 @@
                         <span style="font-size: 24px;">✅</span>
                         <div>
                             <strong style="display: block; font-size: 16px;">Fast Response Guarantee</strong>
-                            <span style="font-size: 14px; opacity: 0.9;">Professional B2B quotes delivered within 12-24 hours.</span>
+                             <span style="font-size: 14px; opacity: 0.9;">Professional B2B replies within one business day.</span>
                         </div>
                     </div>
                 </div>
@@ -118,7 +126,16 @@
                     <!-- FormSubmit endpoint for reliable email delivery -->
                     <form action="https://formsubmit.co/info@beefey.com" method="POST">
                         <input type="hidden" name="_subject" value="New B2B Inquiry from beefeyapparel.com">
-                        <input type="hidden" name="_next" value="https://www.beefeyapparel.com/thank-you.html">
+                        <input type="hidden" name="_next" value="https://www.beefeyapparel.com/thank-you">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+
+                        <div class="form-assurance" aria-label="Sourcing information">
+                            <span>MOQ from 100 sets</span>
+                            <span>Samples in 15–25 days</span>
+                            <span>Bulk in 45–60 days</span>
+                        </div>
                         
                         <div class="form-group product-group" data-product-group hidden>
                             <label class="form-label" for="product_name">Selected Style</label>
@@ -144,16 +161,19 @@
                         <div class="form-group">
                             <span class="form-label" id="interest-label">Interested Categories</span>
                             <div class="checkbox-group" role="group" aria-labelledby="interest-label">
-                                <label class="checkbox-item"><input type="checkbox" name="interest[]" value="Bamboo Pajamas"> Bamboo Pajamas</label>
-                                <label class="checkbox-item"><input type="checkbox" name="interest[]" value="Satin Sleepwear"> Satin Sleepwear</label>
-                                <label class="checkbox-item"><input type="checkbox" name="interest[]" value="Maternity Wear"> Maternity Wear</label>
-                                <label class="checkbox-item"><input type="checkbox" name="interest[]" value="Loungewear"> Loungewear</label>
+                                <label class="checkbox-item"><input type="checkbox" name="interest[]" value="Women Pajama Sets"> Women Pajama Sets</label>
+                                <label class="checkbox-item"><input type="checkbox" name="interest[]" value="Lounge Sets"> Lounge Sets</label>
+                                <label class="checkbox-item"><input type="checkbox" name="interest[]" value="Satin Pajama Sets"> Satin Pajama Sets</label>
+                                <label class="checkbox-item"><input type="checkbox" name="interest[]" value="Maternity & Nursing Pajamas"> Maternity &amp; Nursing Pajamas</label>
+                                <label class="checkbox-item"><input type="checkbox" name="interest[]" value="Bamboo & Modal Pajamas"> Bamboo &amp; Modal Pajamas</label>
+                                <label class="checkbox-item"><input type="checkbox" name="interest[]" value="Nightgowns & Robes"> Nightgowns &amp; Robes</label>
                             </div>
                         </div>
 
                         <div class="form-group">
                             <label class="form-label" for="quantity">Estimated Order Quantity</label>
                             <select id="quantity" name="quantity" class="form-control">
+                                <option value="" selected>Select a range</option>
                                 <option value="100-300">100 - 300 Sets</option>
                                 <option value="300-1000">300 - 1,000 Sets</option>
                                 <option value="1000+">1,000+ Sets</option>
@@ -165,12 +185,13 @@
                             <textarea id="message" name="message" class="form-control" rows="5" placeholder="Tell us about your project requirements..." required></textarea>
                         </div>
 
-                        <div class="form-group">
+                        <div class="form-group" data-swatch-group hidden>
                             <label class="form-label" for="shipping-address">Fabric swatch shipping address (optional)</label>
                             <input type="text" id="shipping-address" name="shipping_address" class="form-control" autocomplete="street-address" placeholder="Address for fabric samples, if requested">
                         </div>
 
-                        <button type="submit" class="btn-submit">Request Quote &amp; Free Swatches</button>
+                        <button type="submit" class="btn-submit">Send Sourcing Inquiry</button>
+                        <p class="privacy-note">We use your details only to reply to this inquiry. No mailing-list signup.</p>
                     </form>
                 </div>
             </div>
@@ -183,7 +204,7 @@
         </div>
     </footer>
 <script>
-(function(){var q=new URLSearchParams(location.search);var product=(q.get("product")||"").slice(0,160);var source=(q.get("source")||"").slice(0,200);var group=document.querySelector("[data-product-group]");var field=document.getElementById("product_name");var src=document.getElementById("source_page");if(product&&field&&group){field.value=product;group.hidden=false;var subj=document.querySelector("input[name=_subject]");if(subj)subj.value="New B2B Inquiry: "+product;}if(src)src.value=source||document.referrer||"";var intent=(q.get("intent")||"").toLowerCase();var map={quote:"quote request",catalog:"catalog request",swatch:"swatch request"};if(map[intent]){var f=document.querySelector("form");var h=document.createElement("input");h.type="hidden";h.name="inquiry_type";h.value=map[intent];f.appendChild(h);var subj2=document.querySelector("input[name=_subject]");if(subj2&&!product)subj2.value="New B2B Inquiry ("+map[intent]+") from beefeyapparel.com";var msg=document.getElementById("message");if(intent==="catalog"&&msg&&!msg.value)msg.value="Please email me the 2026 B2B catalog.";}})();
+(function(){var q=new URLSearchParams(location.search);var product=(q.get("product")||"").slice(0,160);var source=(q.get("source")||"").slice(0,200);var group=document.querySelector("[data-product-group]");var field=document.getElementById("product_name");var src=document.getElementById("source_page");if(product&&field&&group){field.value=product;group.hidden=false;var subj=document.querySelector("input[name=_subject]");if(subj)subj.value="New B2B Inquiry: "+product;}if(src)src.value=source||document.referrer||location.pathname;var intent=(q.get("intent")||"").toLowerCase();var map={quote:"quote request",catalog:"catalog request",swatch:"swatch request"};if(map[intent]){var f=document.querySelector("form");var h=document.createElement("input");h.type="hidden";h.name="inquiry_type";h.value=map[intent];f.appendChild(h);var subj2=document.querySelector("input[name=_subject]");if(subj2&&!product)subj2.value="New B2B Inquiry ("+map[intent]+") from beefeyapparel.com";var msg=document.getElementById("message");if(intent==="catalog"&&msg&&!msg.value)msg.value="Please email me the 2026 B2B catalog.";if(intent==="swatch"){var swatch=document.querySelector("[data-swatch-group]");if(swatch)swatch.hidden=false;if(msg&&!msg.value)msg.value="I would like to request fabric swatches for my sleepwear collection.";}}})();
 </script>
   <script src="assets/js/tracking.js" defer></script>
 </body>
