@@ -42,46 +42,6 @@
       "permanent": true
     },
     {
-      "source": "/collections/product-details",
-      "destination": "/collections/women-pajama-sets",
-      "permanent": true
-    },
-    {
-      "source": "/collections/product-details.html",
-      "destination": "/collections/women-pajama-sets",
-      "permanent": true
-    },
-    {
-      "source": "/collections/satin-product-details",
-      "destination": "/collections/satin-pajama-sets",
-      "permanent": true
-    },
-    {
-      "source": "/collections/satin-product-details.html",
-      "destination": "/collections/satin-pajama-sets",
-      "permanent": true
-    },
-    {
-      "source": "/collections/nightgown-product-details",
-      "destination": "/collections/nightgowns-sleep-dresses",
-      "permanent": true
-    },
-    {
-      "source": "/collections/nightgown-product-details.html",
-      "destination": "/collections/nightgowns-sleep-dresses",
-      "permanent": true
-    },
-    {
-      "source": "/collections/women-pajama-set-details",
-      "destination": "/collections/women-pajama-sets",
-      "permanent": true
-    },
-    {
-      "source": "/collections/women-pajama-set-details.html",
-      "destination": "/collections/women-pajama-sets",
-      "permanent": true
-    },
-    {
       "source": "/collections/satin-pajamas",
       "destination": "/collections/satin-pajama-sets",
       "permanent": true
