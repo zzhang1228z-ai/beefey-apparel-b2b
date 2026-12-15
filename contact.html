@@ -144,8 +144,8 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="name">Full Name *</label>
-                            <input type="text" id="name" name="name" autocomplete="name" class="form-control" placeholder="Your name" required>
+                            <label class="form-label" for="name">Full Name</label>
+                            <input type="text" id="name" name="name" autocomplete="name" class="form-control" placeholder="Your name">
                         </div>
 
                         <div class="form-group">
@@ -171,23 +171,18 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="quantity">Estimated Order Quantity</label>
-                            <select id="quantity" name="quantity" class="form-control">
-                                <option value="" selected>Select a range</option>
-                                <option value="100-300">100 - 300 Sets</option>
-                                <option value="300-1000">300 - 1,000 Sets</option>
-                                <option value="1000+">1,000+ Sets</option>
-                            </select>
+                            <label class="form-label" for="quantity">Estimated Order Quantity (sets) *</label>
+                            <input type="text" id="quantity" name="quantity" class="form-control" inputmode="numeric" placeholder="e.g. 300 sets per style" required>
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="message">Message / Sourcing Brief *</label>
-                            <textarea id="message" name="message" class="form-control" rows="5" placeholder="Tell us about your project requirements..." required></textarea>
+                            <label class="form-label" for="message">Message / Sourcing Brief</label>
+                            <textarea id="message" name="message" class="form-control" rows="5" placeholder="Tell us about your project requirements..."></textarea>
                         </div>
 
-                        <div class="form-group" data-swatch-group hidden>
-                            <label class="form-label" for="shipping-address">Fabric swatch shipping address (optional)</label>
-                            <input type="text" id="shipping-address" name="shipping_address" class="form-control" autocomplete="street-address" placeholder="Address for fabric samples, if requested">
+                        <div class="form-group">
+                            <label class="form-label" for="shipping-address">Your delivery address for swatches or samples (optional)</label>
+                            <input type="text" id="shipping-address" name="shipping_address" class="form-control" autocomplete="street-address" placeholder="Your company or receiving address">
                         </div>
 
                         <button type="submit" class="btn-submit">Send Sourcing Inquiry</button>
@@ -204,7 +199,7 @@
         </div>
     </footer>
 <script>
-(function(){var q=new URLSearchParams(location.search);var product=(q.get("product")||"").slice(0,160);var source=(q.get("source")||"").slice(0,200);var group=document.querySelector("[data-product-group]");var field=document.getElementById("product_name");var src=document.getElementById("source_page");if(product&&field&&group){field.value=product;group.hidden=false;var subj=document.querySelector("input[name=_subject]");if(subj)subj.value="New B2B Inquiry: "+product;}if(src)src.value=source||document.referrer||location.pathname;var intent=(q.get("intent")||"").toLowerCase();var map={quote:"quote request",catalog:"catalog request",swatch:"swatch request"};if(map[intent]){var f=document.querySelector("form");var h=document.createElement("input");h.type="hidden";h.name="inquiry_type";h.value=map[intent];f.appendChild(h);var subj2=document.querySelector("input[name=_subject]");if(subj2&&!product)subj2.value="New B2B Inquiry ("+map[intent]+") from beefeyapparel.com";var msg=document.getElementById("message");if(intent==="catalog"&&msg&&!msg.value)msg.value="Please email me the 2026 B2B catalog.";if(intent==="swatch"){var swatch=document.querySelector("[data-swatch-group]");if(swatch)swatch.hidden=false;if(msg&&!msg.value)msg.value="I would like to request fabric swatches for my sleepwear collection.";}}})();
+(function(){var q=new URLSearchParams(location.search);var product=(q.get("product")||"").slice(0,160);var source=(q.get("source")||"").slice(0,200);var group=document.querySelector("[data-product-group]");var field=document.getElementById("product_name");var src=document.getElementById("source_page");if(product&&field&&group){field.value=product;group.hidden=false;var subj=document.querySelector("input[name=_subject]");if(subj)subj.value="New B2B Inquiry: "+product;}if(src)src.value=source||document.referrer||location.pathname;var intent=(q.get("intent")||"").toLowerCase();var map={quote:"quote request",catalog:"catalog request",swatch:"swatch request"};if(map[intent]){var f=document.querySelector("form");var h=document.createElement("input");h.type="hidden";h.name="inquiry_type";h.value=map[intent];f.appendChild(h);var subj2=document.querySelector("input[name=_subject]");if(subj2&&!product)subj2.value="New B2B Inquiry ("+map[intent]+") from beefeyapparel.com";var msg=document.getElementById("message");if(intent==="catalog"&&msg&&!msg.value)msg.value="Please email me the 2026 B2B catalog.";if(intent==="swatch"&&msg&&!msg.value)msg.value="I would like to request fabric swatches for my sleepwear collection.";}})();
 </script>
   <script src="assets/js/tracking.js" defer></script>
 </body>
