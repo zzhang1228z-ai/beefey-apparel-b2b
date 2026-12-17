@@ -27,24 +27,68 @@
       <header class="category-chrome-header">
         <div class="category-chrome-main">
           <div class="category-chrome-inner">
-            <a class="category-chrome-brand" href="../index.html" aria-label="Beefey home"><img src="../assets/images/brand/logo.webp" alt="Beefey"></a>
+            <a class="category-chrome-brand" href="/" aria-label="Beefey home"><img src="/assets/images/brand/logo.webp" alt="Beefey"></a>
             <button class="category-chrome-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
             <nav class="category-chrome-nav" aria-label="Main navigation">
-              <a class="category-chrome-link" href="../index.html">Home</a>
+              <a class="category-chrome-link" href="/">Home</a>
               <div class="category-chrome-item is-active">
-                <a class="category-chrome-parent" href="index.html">Collections</a>
+                <a class="category-chrome-parent" href="/collections/index">Collections</a>
                 <button class="category-chrome-trigger" type="button" aria-label="Open Collections menu" aria-expanded="false">▾</button>
                 <div class="category-chrome-menu">
                   <div class="category-chrome-menu-head"><span class="category-chrome-kicker">Wholesale</span><span class="category-chrome-title">Customizable Foundations for Private Label Brands · Direct Factory Support</span></div>
-                  <div class="category-chrome-menu-body"><div class="category-chrome-collection-links">${collectionLinks(slug)}</div><div class="category-chrome-quick"><strong>B2B Quick Access</strong><p>For private label brands, wholesalers, boutiques and sourcing teams.</p><a href="../contact.html">Request Swatch Pack</a></div></div>
+                  <div class="category-chrome-menu-body"><div class="category-chrome-collection-links">${collectionLinks(slug)}</div><div class="category-chrome-quick"><strong>B2B Quick Access</strong><p>For private label brands, wholesalers, boutiques and sourcing teams.</p><a href="/contact">Request Swatch Pack</a></div></div>
                 </div>
               </div>
-              <a class="category-chrome-link" href="../oem-odm.html">OEM/ODM</a>
-              <a class="category-chrome-link" href="../factory.html">Factory</a>
-              <a class="category-chrome-link" href="../factory.html#certificates">Certificates</a>
-              <a class="category-chrome-link" href="../index.html#faq">FAQ</a>
-              <a class="category-chrome-link" href="../about.html">About</a>
-              <a class="category-chrome-link" href="../contact.html">Contact</a>
+              <div class="category-chrome-item">
+                <a class="category-chrome-parent" href="/oem-odm">OEM/ODM</a>
+                <button class="category-chrome-trigger" type="button" aria-label="Open OEM/ODM menu" aria-expanded="false">▾</button>
+                <div class="category-chrome-menu" style="left:auto;right:-120px;transform:none;width:min(760px,92vw)">
+                  <div class="category-chrome-menu-head"><span class="category-chrome-kicker">Manufacturing</span><span class="category-chrome-title">Full-Service OEM &amp; ODM Sleepwear Production</span></div>
+                  <div class="category-chrome-menu-body">
+                    <div class="category-chrome-services-list">
+                      <a href="/oem-odm#process"><span>⚡</span> OEM &amp; ODM Process</a>
+                      <a href="/blog/how-to-start-a-private-label-pajama-brand"><span>💡</span> Private Label Guide</a>
+                      <a href="/blog/best-fabric-for-sleepwear"><span>🧵</span> Fabric Guide</a>
+                      <a href="/oem-odm#packaging"><span>📦</span> Labels &amp; Packaging</a>
+                      <a href="/oem-odm#faq"><span>⏱️</span> MOQ &amp; Delivery</a>
+                    </div>
+                    <div class="category-chrome-quick">
+                      <strong>Getting Started</strong>
+                      <p>Download our latest catalog or request sample swatches.</p>
+                      <a href="/assets/lookbook/beefey-catalog.pdf?v=2026v2" target="_blank">Download Catalog</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="category-chrome-item">
+                <a class="category-chrome-parent" href="/factory">Factory</a>
+                <button class="category-chrome-trigger" type="button" aria-label="Open Factory menu" aria-expanded="false">▾</button>
+                <div class="category-chrome-menu" style="left:auto;right:-120px;transform:none;width:min(880px,94vw)">
+                  <div class="category-chrome-menu-head"><span class="category-chrome-kicker">Trust &amp; Quality</span><span class="category-chrome-title">Certified Sleepwear Manufacturing Facility</span></div>
+                  <div class="category-chrome-menu-body" style="grid-template-columns:1fr">
+                    <div class="category-chrome-factory-cols">
+                      <div class="category-chrome-factory-col">
+                        <h4>Factory Overview</h4>
+                        <a href="/factory"><span>🏢</span> Factory Tour</a>
+                        <a href="/factory.html#certificates"><span>📜</span> Compliance Certificates</a>
+                        <a href="/factory"><span>🔍</span> QC Process</a>
+                      </div>
+                      <div class="category-chrome-factory-col">
+                        <h4>Company Info</h4>
+                        <a href="/about"><span>📖</span> About Beefey</a>
+                        <a href="/#faq"><span>❓</span> General FAQ</a>
+                        <a href="/contact"><span>📍</span> Visit Our Factory</a>
+                      </div>
+                    </div>
+                    <div class="category-chrome-quick">
+                      <strong>Inspection &amp; Video</strong>
+                      <p>Schedule a virtual factory inspection or watch our production line in action.</p>
+                      <a href="/contact">Request Factory Inspection</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a class="category-chrome-link" href="/contact">Contact</a>
               <a class="category-chrome-quote" href="https://wa.me/8619653679758?text=Hello%20Beefey%2C%20I%20would%20like%20to%20request%20a%20quotation%20for%20women%27s%20sleepwear." target="_blank" rel="noopener noreferrer">Request Quote</a>
             </nav>
           </div>
@@ -80,12 +124,57 @@
       const open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
     });
-    document.querySelectorAll('.category-chrome-trigger').forEach(button => button.addEventListener('click', event => {
-      event.preventDefault();
-      const item = button.closest('.category-chrome-item');
-      const open = item.classList.toggle('open');
-      button.setAttribute('aria-expanded', String(open));
-    }));
+
+    const chromeItems = document.querySelectorAll('.category-chrome-item');
+    chromeItems.forEach(item => {
+      let timer = null;
+      item.addEventListener('mouseenter', () => {
+        if (timer) { clearTimeout(timer); timer = null; }
+        chromeItems.forEach(other => { if (other !== item) other.classList.remove('is-hover'); });
+        item.classList.add('is-hover');
+      });
+      item.addEventListener('mouseleave', () => {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+          item.classList.remove('is-hover');
+        }, 500);
+      });
+
+      const button = item.querySelector('.category-chrome-trigger');
+      if (button) {
+        button.addEventListener('click', event => {
+          event.preventDefault();
+          const open = item.classList.toggle('is-open');
+          button.setAttribute('aria-expanded', String(open));
+          chromeItems.forEach(other => { if (other !== item) other.classList.remove('is-open'); });
+        });
+      }
+
+      const parentLink = item.querySelector('.category-chrome-parent');
+      if (parentLink) {
+        parentLink.addEventListener('click', event => {
+          if (window.innerWidth > 820) {
+            event.preventDefault();
+            const wasOpen = item.classList.contains('is-open');
+            chromeItems.forEach(other => other.classList.remove('is-open'));
+            if (!wasOpen) {
+              item.classList.add('is-open');
+            }
+          }
+        });
+      }
+    });
+
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.category-chrome-item')) {
+        chromeItems.forEach(item => {
+          item.classList.remove('is-open');
+          item.classList.remove('is-hover');
+          const btn = item.querySelector('.category-chrome-trigger');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', installChrome);

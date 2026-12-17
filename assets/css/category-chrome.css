@@ -23,12 +23,16 @@
 .category-chrome-nav a{color:inherit;text-decoration:none}
 .category-chrome-link{white-space:nowrap}
 .category-chrome-link:hover,.category-chrome-parent:hover,.category-chrome-item.is-active>.category-chrome-parent{color:#944f58}
-.category-chrome-item{position:relative;display:flex;align-items:center;gap:3px}
+.category-chrome-item{position:relative;z-index:10000;display:flex;align-items:center;gap:3px;padding:6px 0}
+.category-chrome-item::after{content:"";position:absolute;top:100%;left:-20px;right:-20px;height:35px;background:transparent;pointer-events:auto}
 .category-chrome-parent{white-space:nowrap}
 .category-chrome-trigger{padding:4px;border:0;background:transparent;color:#716763;font:inherit;cursor:pointer}
-.category-chrome-menu{position:absolute;top:calc(100% + 25px);left:50%;display:none;width:min(1080px,94vw);overflow:hidden;transform:translateX(-50%);border:1px solid #e7ddd7;border-radius:18px;background:#fff;box-shadow:0 24px 60px rgba(52,35,27,.15)}
-.category-chrome-item:hover>.category-chrome-menu,.category-chrome-item.open>.category-chrome-menu{display:block}
-.category-chrome-menu::before{content:"";position:absolute;top:-28px;left:0;right:0;height:30px}
+.category-chrome-menu{position:absolute;top:100%;left:50%;display:none;width:min(1080px,94vw);overflow:visible!important;transform:translateX(-50%);border:1px solid #e7ddd7;border-radius:18px;background:#fff;box-shadow:0 24px 60px rgba(52,35,27,.15);z-index:9999}
+.category-chrome-item:hover>.category-chrome-menu,
+.category-chrome-item.is-hover>.category-chrome-menu,
+.category-chrome-item.is-open>.category-chrome-menu,
+.category-chrome-item.open>.category-chrome-menu{display:block}
+.category-chrome-menu::before{content:"";position:absolute;top:-45px;left:-40px;right:-40px;height:55px;background:transparent;pointer-events:auto}
 .category-chrome-menu-head{display:flex;align-items:center;gap:22px;padding:16px 44px;border-bottom:1px solid #e7ddd7;background:#fffaf7}
 .category-chrome-kicker{color:#b86c75;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
 .category-chrome-title{color:#2f2825;font-size:15px;font-weight:800;line-height:1.35}
@@ -47,9 +51,18 @@
 .category-whatsapp-float svg{width:21px;height:21px;fill:currentColor;flex:0 0 auto}
 .category-whatsapp-float:hover{background:#1fb457;transform:translateY(-2px);animation:none}
 @keyframes category-whatsapp-breathe{0%{box-shadow:0 0 0 0 rgba(37,211,102,.56),0 10px 28px rgba(37,211,102,.28)}70%{box-shadow:0 0 0 15px rgba(37,211,102,0),0 10px 28px rgba(37,211,102,.34)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0),0 10px 28px rgba(37,211,102,.28)}}
-@media(max-width:1080px){.category-chrome-inner{gap:16px}.category-chrome-brand{width:125px}.category-chrome-brand img{width:125px;height:125px}.category-chrome-nav{gap:12px;font-size:13px}.category-chrome-nav>.category-chrome-link:nth-of-type(3),.category-chrome-nav>.category-chrome-link:nth-of-type(4){display:none}}
+@media(max-width:1080px){.category-chrome-inner{gap:16px}.category-chrome-brand{width:125px}.category-chrome-brand img{width:125px;height:125px}.category-chrome-nav{gap:12px;font-size:13px}}
 @media(max-width:820px){.category-chrome-inner{min-height:78px}.category-chrome-brand{width:120px;height:48px}.category-chrome-brand img{width:120px;height:120px}.category-chrome-toggle{display:grid;place-items:center;flex:0 0 auto}.category-chrome-nav{position:absolute;top:100%;left:0;right:0;display:none;max-height:calc(100vh - 130px);overflow:auto;padding:16px;border:1px solid #e7ddd7;border-radius:0 0 16px 16px;background:#fffdfb;box-shadow:0 20px 44px rgba(52,35,27,.15);align-items:stretch;flex-direction:column;gap:4px}.category-chrome-nav.open{display:flex}.category-chrome-nav>.category-chrome-link,.category-chrome-parent{display:block!important;width:100%;box-sizing:border-box;padding:10px 8px}.category-chrome-item{display:block;width:100%}.category-chrome-trigger{position:absolute;top:4px;right:2px;width:42px;height:42px}.category-chrome-menu{position:static;width:100%;margin:4px 0 8px;transform:none;border-radius:12px;box-shadow:none}.category-chrome-item:hover>.category-chrome-menu{display:none}.category-chrome-item.open>.category-chrome-menu{display:block}.category-chrome-menu-head{align-items:flex-start;flex-direction:column;gap:4px;padding:14px 16px}.category-chrome-menu-body{grid-template-columns:1fr;padding:12px}.category-chrome-collection-links{grid-template-columns:1fr;gap:2px}.category-chrome-quick{display:none}.category-chrome-quote{width:100%;box-sizing:border-box;margin-top:5px}.category-whatsapp-float{left:18px;right:18px;bottom:18px;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.category-whatsapp-float{animation:none}}
+
+.category-chrome-services-list a{display:flex;align-items:center;gap:12px;padding:12px 0;color:#716763;font-size:15px;font-weight:600;border-bottom:1px solid rgba(0,0,0,0.03);text-decoration:none;transition:all .15s}
+.category-chrome-services-list a:last-child{border-bottom:none}
+.category-chrome-services-list a:hover{color:#944f58;transform:translateX(5px)}
+.category-chrome-factory-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}
+.category-chrome-factory-col h4{margin:0 0 14px;color:#2f2825;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.category-chrome-factory-col a{display:flex;align-items:center;gap:10px;padding:10px 0;color:#716763;font-size:14px;font-weight:600;border-bottom:1px solid rgba(0,0,0,0.03);text-decoration:none;transition:all .15s}
+.category-chrome-factory-col a:last-child{border-bottom:none}
+.category-chrome-factory-col a:hover{color:#944f58;transform:translateX(5px)}
 
 /* 2026-10 batch2: compact WhatsApp float on mobile */
 @media (max-width:720px){.category-whatsapp-float{left:auto!important;right:16px!important;bottom:16px!important;width:56px;height:56px;min-height:56px!important;padding:0!important;border-radius:50%!important;justify-content:center!important;gap:0!important}.category-whatsapp-float span{display:none!important}.category-whatsapp-float svg{width:26px!important;height:26px!important}}

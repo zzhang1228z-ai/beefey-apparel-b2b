@@ -66,7 +66,9 @@ a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
 
 /* Beefey final navigation, certificates and WhatsApp */
 .header-inner{position:relative}
-.nav-item{position:relative}
+.nav-item{position:relative;z-index:10000}
+.nav-has-mega{padding:6px 0}
+.nav-has-mega::after{content:"";position:absolute;top:100%;left:-20px;right:-20px;height:35px;background:transparent;pointer-events:auto}
 .nav-trigger{border:none;background:transparent;font:inherit;color:var(--muted);cursor:pointer;padding:0}
 .nav-trigger:hover,.nav-link:hover{color:var(--accent-dark)}
 .mega-menu {
@@ -82,21 +84,23 @@ a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
   padding: 0;
   display: none;
   z-index: 9999;
-  overflow: hidden;
+  overflow: visible !important;
 }
-/* Display Mega Menu on Hover */
-.nav-has-mega:hover .mega-menu {
+/* Display Mega Menu on Hover, Delay-Hover, or Click-Lock */
+.nav-has-mega:hover .mega-menu,
+.nav-has-mega.is-hover .mega-menu,
+.nav-has-mega.is-open .mega-menu {
   display: block !important;
 }
 .mega-menu::before {
   content: "";
   position: absolute;
-  top: -40px;
-  left: 0;
-  right: 0;
-  height: 50px;
+  top: -45px;
+  left: -40px;
+  right: -40px;
+  height: 55px;
   background: transparent;
-  z-index: -1;
+  pointer-events: auto;
 }
 .collections-mega{width:min(1080px,94vw);padding:0;overflow:visible!important}
 .collections-mega-head{display:flex;align-items:center;gap:22px;padding:16px 44px;background:#fffaf7;border-bottom:1px solid var(--line)}
@@ -300,5 +304,25 @@ a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
   .footer-grid {
     grid-template-columns: 1fr !important;
     gap: 24px !important;
+  }
+}
+
+
+/* Anchor scroll margin for fixed/sticky header */
+[id] {
+  scroll-margin-top: 100px !important;
+}
+
+.home-brand-logo {
+  width: 380px !important;
+  max-height: 160px !important;
+  margin: -25px 0 !important;
+  object-fit: contain !important;
+}
+@media (max-width: 980px) {
+  .home-brand-logo {
+    width: min(220px, 52vw) !important;
+    max-height: 72px !important;
+    margin: 0 !important;
   }
 }

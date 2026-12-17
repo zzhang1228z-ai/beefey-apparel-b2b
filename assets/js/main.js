@@ -18,17 +18,63 @@ document.addEventListener('DOMContentLoaded', () => {
       toggle.setAttribute('aria-expanded', String(isOpen));
       if (!isOpen) closeMenu();
     });
-    nav.querySelectorAll('.nav-trigger').forEach(trigger => {
-      trigger.setAttribute('type', 'button');
-      trigger.setAttribute('aria-expanded', 'false');
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        const item = trigger.closest('.nav-item');
-        if (!item) return;
-        const open = item.classList.toggle('is-open');
-        trigger.setAttribute('aria-expanded', String(open));
+
+    // Mega menu hover with 350ms grace delay + click-to-lock
+    const megaItems = nav.querySelectorAll('.nav-has-mega');
+    megaItems.forEach(item => {
+      let timer = null;
+      item.addEventListener('mouseenter', () => {
+        if (timer) { clearTimeout(timer); timer = null; }
+        megaItems.forEach(other => { if (other !== item) other.classList.remove('is-hover'); });
+        item.classList.add('is-hover');
       });
+      item.addEventListener('mouseleave', () => {
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(() => {
+          item.classList.remove('is-hover');
+        }, 500);
+      });
+
+      // Click on parent link or trigger toggles lock-open
+      const trigger = item.querySelector('.nav-trigger');
+      const parentLink = item.querySelector('.nav-parent');
+      if (trigger) {
+        trigger.setAttribute('type', 'button');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.addEventListener('click', event => {
+          event.preventDefault();
+          const open = item.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', String(open));
+          megaItems.forEach(other => { if (other !== item) other.classList.remove('is-open'); });
+        });
+      }
+      if (parentLink) {
+        parentLink.addEventListener('click', event => {
+          // On desktop, clicking parent item locks it open so it stays permanently open while reading/clicking
+          if (window.innerWidth > 980) {
+            event.preventDefault();
+            const wasOpen = item.classList.contains('is-open');
+            megaItems.forEach(other => other.classList.remove('is-open'));
+            if (!wasOpen) {
+              item.classList.add('is-open');
+            }
+          }
+        });
+      }
     });
+
+    // Close all open mega menus when clicking outside
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.nav-has-mega')) {
+        megaItems.forEach(item => {
+          item.classList.remove('is-open');
+          item.classList.remove('is-hover');
+          const trigger = item.querySelector('.nav-trigger');
+          if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
     nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       if (window.matchMedia('(max-width: 980px)').matches) closeMenu();
     }));
@@ -63,4 +109,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const product = params.get('product');
   const productField = document.querySelector('[name="product_name"]');
   if (productField && product) productField.value = product;
+
+  // Smooth scroll for in-page anchors & hash clicks on same page
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href*="#"]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '#' || href.startsWith('javascript:')) return;
+    try {
+      const url = new URL(link.href, window.location.href);
+      if (url.origin === window.location.origin && url.pathname.replace(/\/$/, '') === window.location.pathname.replace(/\/$/, '') && url.hash) {
+        const target = document.querySelector(url.hash);
+        if (target) {
+          event.preventDefault();
+          history.pushState(null, '', url.hash);
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    } catch (e) {}
+  });
 });
