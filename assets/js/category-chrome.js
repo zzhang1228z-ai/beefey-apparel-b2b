@@ -127,16 +127,32 @@
 
     const chromeItems = document.querySelectorAll('.category-chrome-item');
     chromeItems.forEach(item => {
-      let timer = null;
+      let leaveTimer = null;
+      let enterTimer = null;
+
       item.addEventListener('mouseenter', () => {
-        if (timer) { clearTimeout(timer); timer = null; }
-        chromeItems.forEach(other => { if (other !== item) other.classList.remove('is-hover'); });
-        item.classList.add('is-hover');
+        if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
+
+        if (activeChromeItem && activeChromeItem !== item) {
+          if (enterTimer) clearTimeout(enterTimer);
+          enterTimer = setTimeout(() => {
+            if (activeChromeItem) activeChromeItem.classList.remove('is-hover');
+            activeChromeItem = item;
+            item.classList.add('is-hover');
+          }, 120);
+        } else {
+          if (enterTimer) clearTimeout(enterTimer);
+          activeChromeItem = item;
+          item.classList.add('is-hover');
+        }
       });
+
       item.addEventListener('mouseleave', () => {
-        if (timer) clearTimeout(timer);
-        timer = setTimeout(() => {
+        if (enterTimer) { clearTimeout(enterTimer); enterTimer = null; }
+        if (leaveTimer) clearTimeout(leaveTimer);
+        leaveTimer = setTimeout(() => {
           item.classList.remove('is-hover');
+          if (activeChromeItem === item) activeChromeItem = null;
         }, 500);
       });
 
@@ -165,8 +181,11 @@
       }
     });
 
+    let activeChromeItem = null;
+
     document.addEventListener('click', event => {
       if (!event.target.closest('.category-chrome-item')) {
+        activeChromeItem = null;
         chromeItems.forEach(item => {
           item.classList.remove('is-open');
           item.classList.remove('is-hover');

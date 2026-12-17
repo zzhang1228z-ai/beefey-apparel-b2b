@@ -120,6 +120,188 @@ a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
 .mega-quick-card h4{margin:0 0 14px;color:var(--text);font-size:18px}
 .mega-quick-card p{margin:0 0 18px;color:#807a77;font-size:15px;font-weight:700;line-height:1.35}
 .mega-quick-card .btn{width:100%;box-shadow:none;border-radius:10px;padding:13px 18px}
+
+/* Enhanced OEM/ODM and Factory Mega Menus - Balanced, Spacious Layout */
+.mega-menu-oem,
+.mega-menu[style*="760px"],
+.category-chrome-menu[style*="760px"] {
+  width: min(860px, 94vw) !important;
+  left: auto !important;
+  right: -80px !important;
+  transform: none !important;
+}
+
+.mega-menu-factory,
+.mega-menu[style*="880px"],
+.category-chrome-menu[style*="880px"] {
+  width: min(900px, 94vw) !important;
+  left: auto !important;
+  right: -40px !important;
+  transform: none !important;
+}
+
+.mega-menu-oem .collections-mega-body,
+.mega-menu[style*="760px"] .collections-mega-body,
+.category-chrome-menu[style*="760px"] .category-chrome-menu-body {
+  display: grid !important;
+  grid-template-columns: minmax(360px, 1.35fr) 280px !important;
+  gap: 32px !important;
+  padding: 30px 36px !important;
+  align-items: stretch !important;
+}
+
+.mega-menu-oem .services-grid,
+.mega-menu[style*="760px"] .services-grid,
+.category-chrome-menu[style*="760px"] .category-chrome-services-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.mega-menu-oem .services-grid a,
+.mega-menu[style*="760px"] .services-grid a,
+.category-chrome-menu[style*="760px"] .category-chrome-services-list a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  background: #fdfbf9 !important;
+  border: 1px solid rgba(231,221,215,0.4) !important;
+  color: #3b312c !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  transition: all .18s ease !important;
+}
+
+.mega-menu-oem .services-grid a:hover,
+.mega-menu[style*="760px"] .services-grid a:hover,
+.category-chrome-menu[style*="760px"] .category-chrome-services-list a:hover {
+  background: #f8ebe8 !important;
+  border-color: #ecdcd6 !important;
+  color: #944f58 !important;
+  transform: translateX(4px) !important;
+}
+
+.mega-menu-oem .services-grid a span,
+.mega-menu[style*="760px"] .services-grid a span,
+.category-chrome-menu[style*="760px"] .category-chrome-services-list a span {
+  font-size: 18px !important;
+  width: 24px !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.mega-menu-factory .collections-mega-body,
+.mega-menu[style*="880px"] .collections-mega-body,
+.category-chrome-menu[style*="880px"] .category-chrome-menu-body {
+  display: grid !important;
+  grid-template-columns: minmax(420px, 1.4fr) 280px !important;
+  gap: 32px !important;
+  padding: 30px 36px !important;
+  align-items: stretch !important;
+}
+
+.mega-menu-factory .mega-grid,
+.mega-menu[style*="880px"] .mega-grid,
+.category-chrome-menu[style*="880px"] .category-chrome-factory-cols {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 16px 28px !important;
+}
+
+.mega-menu-factory .mega-col h4,
+.mega-menu[style*="880px"] .mega-col h4,
+.category-chrome-menu[style*="880px"] .category-chrome-factory-col h4 {
+  margin: 0 0 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  color: #8c5d53 !important;
+}
+
+.mega-menu-factory .mega-col a,
+.mega-menu[style*="880px"] .mega-col a,
+.category-chrome-menu[style*="880px"] .category-chrome-factory-col a {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 8px 12px !important;
+  margin-bottom: 5px !important;
+  border-radius: 10px !important;
+  background: #fdfbf9 !important;
+  border: 1px solid rgba(231,221,215,0.4) !important;
+  color: #3b312c !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  transition: all .18s ease !important;
+}
+
+.mega-menu-factory .mega-col a:hover,
+.mega-menu[style*="880px"] .mega-col a:hover,
+.category-chrome-menu[style*="880px"] .category-chrome-factory-col a:hover {
+  background: #f8ebe8 !important;
+  border-color: #ecdcd6 !important;
+  color: #944f58 !important;
+  transform: translateX(4px) !important;
+}
+
+.mega-menu-factory .mega-col a span,
+.mega-menu[style*="880px"] .mega-col a span,
+.category-chrome-menu[style*="880px"] .category-chrome-factory-col a span {
+  font-size: 16px !important;
+  width: 20px !important;
+  display: inline-flex !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+.mega-quick-card,
+.category-chrome-quick {
+  background: linear-gradient(145deg, #fffcfb 0%, #f7f1ec 100%) !important;
+  border: 1px solid #ebdcd5 !important;
+  border-radius: 18px !important;
+  padding: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  box-shadow: 0 6px 20px rgba(45,30,25,.04) !important;
+}
+
+.mega-quick-card h4,
+.category-chrome-quick strong {
+  margin: 0 0 8px !important;
+  color: #2f2825 !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+}
+
+.mega-quick-card p,
+.category-chrome-quick p {
+  margin: 0 0 16px !important;
+  color: #716763 !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+}
+
+.mega-quick-card .btn,
+.category-chrome-quick a {
+  width: 100% !important;
+  box-shadow: 0 6px 18px rgba(184,108,117,.25) !important;
+  border-radius: 999px !important;
+  padding: 12px 18px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
 .whatsapp-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;border:1px solid #25D366;background:#fff;color:#128C4A;font-weight:800;box-shadow:var(--shadow)}
 .whatsapp-btn:hover{background:#eafff1}
 .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:100;background:#25D366;color:#fff;border-radius:999px;padding:14px 20px;font-weight:800;box-shadow:0 16px 38px rgba(37,211,102,.35)}

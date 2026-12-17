@@ -19,19 +19,38 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!isOpen) closeMenu();
     });
 
-    // Mega menu hover with 350ms grace delay + click-to-lock
+    // Mega menu hover intent with grace delay & accidental-skim protection
     const megaItems = nav.querySelectorAll('.nav-has-mega');
+    let activeItem = null;
+    let leaveTimer = null;
+    let enterTimer = null;
+
     megaItems.forEach(item => {
-      let timer = null;
       item.addEventListener('mouseenter', () => {
-        if (timer) { clearTimeout(timer); timer = null; }
-        megaItems.forEach(other => { if (other !== item) other.classList.remove('is-hover'); });
-        item.classList.add('is-hover');
+        if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
+
+        if (activeItem && activeItem !== item) {
+          // If moving across from another open menu, wait 120ms to prevent accidental switch
+          if (enterTimer) clearTimeout(enterTimer);
+          enterTimer = setTimeout(() => {
+            if (activeItem) activeItem.classList.remove('is-hover');
+            activeItem = item;
+            item.classList.add('is-hover');
+          }, 120);
+        } else {
+          // Immediate open if no menu is active
+          if (enterTimer) clearTimeout(enterTimer);
+          activeItem = item;
+          item.classList.add('is-hover');
+        }
       });
+
       item.addEventListener('mouseleave', () => {
-        if (timer) clearTimeout(timer);
-        timer = setTimeout(() => {
+        if (enterTimer) { clearTimeout(enterTimer); enterTimer = null; }
+        if (leaveTimer) clearTimeout(leaveTimer);
+        leaveTimer = setTimeout(() => {
           item.classList.remove('is-hover');
+          if (activeItem === item) activeItem = null;
         }, 500);
       });
 
@@ -66,6 +85,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Close all open mega menus when clicking outside
     document.addEventListener('click', event => {
       if (!event.target.closest('.nav-has-mega')) {
+        if (leaveTimer) { clearTimeout(leaveTimer); leaveTimer = null; }
+        if (enterTimer) { clearTimeout(enterTimer); enterTimer = null; }
+        activeItem = null;
         megaItems.forEach(item => {
           item.classList.remove('is-open');
           item.classList.remove('is-hover');
